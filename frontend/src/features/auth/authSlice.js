@@ -7,7 +7,7 @@ export const loginUser=createAsyncThunk(
     async(credentials,{rejectWithValue})=>{
 try{
     const response=await api.post(
-        "auth/login",
+        "auth/login/",
         credentials
     )
     return response.data

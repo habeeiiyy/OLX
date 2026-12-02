@@ -139,9 +139,23 @@ const productSlice = createSlice({
                 state.loading = false;
                 state.error = action.payload;
             })
+            .addCase(fetchProductDetails.pending, (state) => {
+
+                state.loading = true;
+                state.error = null;
+
+            })
             .addCase(fetchProductDetails.fulfilled, (state, action) => {
 
+                state.loading = false;
                 state.selectedProduct = action.payload;
+
+            })
+
+            .addCase(fetchProductDetails.rejected, (state, action) => {
+
+                state.loading = false;
+                state.error = action.payload;
 
             })
 

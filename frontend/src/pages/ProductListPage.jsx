@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 import { fetchProducts } from "../features/products/productSlice";
 
@@ -11,8 +12,11 @@ function ProductListPage() {
 
     const dispatch = useDispatch();
 
-    const { items, loading, error } = useSelector(        (state) => state.products
+    const { items, loading, error } = useSelector(
+        (state) => state.products
     );
+    const { user } = useSelector((state) => state.auth);
+    const { items: cartItems } = useSelector((state) => state.cart);
     const [category, setCategory] = useState("");
 
 
@@ -28,6 +32,18 @@ function ProductListPage() {
     return (
 
         <div>
+
+            <nav>
+                <Link to="/sell">Sell Product</Link>
+                {" | "}
+                <Link to="/cart">Cart ({cartItems.length})</Link>
+                {!user && (
+                    <>
+                        {" | "}
+                        <Link to="/login">Login</Link>
+                    </>
+                )}
+            </nav>
 
             <h2>Available Products</h2>
 
@@ -63,6 +79,12 @@ function ProductListPage() {
                         }>
                             Add to Cart
                     </button>
+                    {user && product.seller === user.id && (
+                        <>
+                            {" "}
+                            <Link to={`/sell/${product.id}`}>Edit Product</Link>
+                        </>
+                    )}
                   </div>
 
                 ))}

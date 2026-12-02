@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
     updateQuantity,
@@ -9,6 +10,7 @@ import {
 function CartPage() {
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const { items } = useSelector(
         (state) => state.cart
@@ -18,6 +20,10 @@ function CartPage() {
     return (
 
         <div>
+
+            <nav>
+                <Link to="/">Back to Products</Link>
+            </nav>
 
             <h2>My Cart</h2>
 
@@ -60,6 +66,13 @@ function CartPage() {
                     0
                 )}
             </p>
+
+            <button
+                disabled={items.length === 0}
+                onClick={() => navigate("/checkout")}
+            >
+                Proceed to Checkout
+            </button>
 
         </div>
 

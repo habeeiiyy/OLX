@@ -4,6 +4,8 @@ import { checkoutProducts } from "../features/checkout/checkoutSlice";
 
 import { clearCart } from "../features/cart/cartSlice";
 
+import { fetchProducts } from "../features/products/productSlice";
+
 
 function CheckoutPage() {
 
@@ -29,6 +31,7 @@ function CheckoutPage() {
             ).unwrap();
 
             dispatch(clearCart());
+            dispatch(fetchProducts());
         } catch (error) {
 
             console.log(error);

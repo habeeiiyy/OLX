@@ -21,7 +21,7 @@ function SellPage() {
 
     const { id } = useParams();
 
-    const { selectedProduct } = useSelector(
+    const { selectedProduct, loading, error } = useSelector(
         (state) => state.products
     );
 
@@ -107,6 +107,10 @@ function SellPage() {
         <form onSubmit={handleSubmit(onSubmit)}>
 
             <h2>{id ? "Update Product" : "Sell Product"}</h2>
+
+            {id && loading && <p>Loading product...</p>}
+
+            {id && error && <p>Unable to load product.</p>}
 
 
             <label>Product Title</label>
