@@ -30,6 +30,13 @@ function ProductListPage() {
 
     }, [dispatch, category]);
 
+    const filteredItems = category
+        ? items.filter(
+            (product) =>
+                product.category?.toLowerCase() === category.toLowerCase()
+        )
+        : items;
+
 
     return (
 
@@ -39,7 +46,7 @@ function ProductListPage() {
                 <Link to="/sell">Sell Product</Link>
                 {" | "}
                 <Link to="/cart">Cart ({cartItems.length})</Link>
-                {!user && (
+               {!user && (
                     <>
                         {" | "}
                         <Link to="/login">Login</Link>
@@ -49,7 +56,7 @@ function ProductListPage() {
                     <>
                         {" | "}
                         <button onClick={() => dispatch(logout())}>
-                            Logout
+                       Logout
                         </button>
                     </>
                 )}
@@ -73,7 +80,7 @@ function ProductListPage() {
 
             <div>
 
-                {items.map((product) => (
+                {filteredItems.map((product) => (
 
                     <div key={product.id}>
                         <img
