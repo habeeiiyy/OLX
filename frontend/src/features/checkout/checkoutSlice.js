@@ -1,13 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 import api from "../../api/axios";
+import { logout } from "../auth/authSlice";
 
 
 export const checkoutProducts = createAsyncThunk(
 
     "checkout/submit",
 
-    async (productIds, { getState, rejectWithValue }) => {
+    async (productIds, { getState, dispatch, rejectWithValue }) => {
 
     try {
 
@@ -27,7 +28,12 @@ export const checkoutProducts = createAsyncThunk(
 
         } catch (error) {
 
-         return rejectWithValue(
+            if (error.response?.status === 401) {
+                dispatch(logout({ expired: true }));
+                return rejectWithValue("Session expired. Please log in again.");
+            }
+
+            return rejectWithValue(
                 error.response?.data || "Checkout failed"
             );
 

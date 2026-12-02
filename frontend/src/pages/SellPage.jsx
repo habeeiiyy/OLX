@@ -30,6 +30,7 @@ function SellPage() {
         register,
         handleSubmit,
         reset,
+        setError,
         formState: { errors, isSubmitting }
     } = useForm({
 
@@ -93,9 +94,37 @@ function SellPage() {
 
             navigate("/");
 
-        } catch (error) {
+        } catch (err) {
 
-            console.log(error);
+            const backendErrors = err?.errors || {};
+
+            if (backendErrors.title) {
+                setError("title", { message: backendErrors.title[0] });
+            }
+            if (backendErrors.description) {
+                setError("description", { message: backendErrors.description[0] });
+            }
+            if (backendErrors.price) {
+                setError("price", { message: backendErrors.price[0] });
+            }
+            if (backendErrors.category) {
+                setError("category", { message: backendErrors.category[0] });
+            }
+            if (backendErrors.image_url) {
+                setError("image_url", { message: backendErrors.image_url[0] });
+            }
+
+            if (
+                !backendErrors.title &&
+                !backendErrors.description &&
+                !backendErrors.price &&
+                !backendErrors.category &&
+                !backendErrors.image_url
+            ) {
+                setError("root", {
+                    message: "Failed to save product. Please try again."
+                });
+            }
 
         }
 
@@ -181,6 +210,10 @@ function SellPage() {
                 type="url"
                 {...register("image_url")}
             />
+
+            <p>{errors.image_url?.message}</p>
+
+            {errors.root && <p>{errors.root.message}</p>}
 
 
             <button disabled={isSubmitting}>

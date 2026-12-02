@@ -26,15 +26,17 @@ const authSlice=createSlice({
         access: null,
         refresh: null,
         loading: false,
-        error: null
+        error: null,
+        sessionExpired: false
     },
     reducers:{
-        logout: (state) => {
+        logout: (state, action) => {
 
             state.user = null;
             state.access = null;
             state.refresh = null;
             state.error = null;
+            state.sessionExpired = Boolean(action.payload?.expired);
 
         }
     },
@@ -42,9 +44,11 @@ const authSlice=createSlice({
         builder.addCase(loginUser.pending,(state)=>{
             state.loading = true;
                 state.error = null;
+                state.sessionExpired = false;
         }).addCase(loginUser.fulfilled,(state,action)=>{
 
                 state.loading = false;
+                state.sessionExpired = false;
 
                 state.user = action.payload.user;
                 state.access = action.payload.access;

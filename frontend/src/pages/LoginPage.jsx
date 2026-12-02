@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { loginUser } from "../features/auth/authSlice";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 
 function LoginPage() {
@@ -14,9 +14,11 @@ function LoginPage() {
     const dispatch = useDispatch();
 
 const navigate = useNavigate();
-    const { loading, error } = useSelector(
+    const location = useLocation();
+    const { loading, error, sessionExpired } = useSelector(
         (state) => state.auth
     );
+    const isSessionExpired = sessionExpired || location.state?.sessionExpired;
     const handleLogin = async (e) => {
 
         e.preventDefault();
@@ -42,6 +44,10 @@ const navigate = useNavigate();
         <form onSubmit={handleLogin}>
 
            <h2>Login</h2>
+
+            {isSessionExpired && (
+                <p>Your session has expired. Please log in again.</p>
+            )}
 
             <input
                 type="email"

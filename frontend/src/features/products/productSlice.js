@@ -1,12 +1,22 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 import api from "../../api/axios";
+import { logout } from "../auth/authSlice";
+
+
+function handleProductError(error, dispatch, rejectWithValue, fallback) {
+    if (error.response?.status === 401) {
+        dispatch(logout({ expired: true }));
+        return rejectWithValue("Session expired. Please log in again.");
+    }
+    return rejectWithValue(error.response?.data || fallback);
+}
 
 
 export const fetchProducts = createAsyncThunk(
     "products/fetchAll",
 
-    async (filters = {}, { rejectWithValue }) => {
+    async (filters = {}, { dispatch, rejectWithValue }) => {
 
         try {
        const response = await api.get("products/", {
@@ -14,9 +24,7 @@ export const fetchProducts = createAsyncThunk(
             });
            return response.data;
         } catch (error) {
-        return rejectWithValue(
-              error.response?.data || "Network error"
-            );
+        return handleProductError(error, dispatch, rejectWithValue, "Network error");
         }
 
     }
@@ -26,16 +34,14 @@ export const fetchProducts = createAsyncThunk(
 export const fetchProductDetails = createAsyncThunk(
     "products/fetchDetails",
 
-    async (id, { rejectWithValue }) => {
+    async (id, { dispatch, rejectWithValue }) => {
 
         try {
 
           const response = await api.get(`products/${id}/`);
             return response.data;
         } catch (error) {
-            return rejectWithValue(
-            error.response?.data || "Product not found"
-            );
+            return handleProductError(error, dispatch, rejectWithValue, "Product not found");
 
         }
 
@@ -46,7 +52,7 @@ export const fetchProductDetails = createAsyncThunk(
 export const createProduct = createAsyncThunk(
     "products/create",
 
-    async (productData, { getState, rejectWithValue }) => {
+    async (productData, { getState, dispatch, rejectWithValue }) => {
 
         try {
 
@@ -64,9 +70,7 @@ export const createProduct = createAsyncThunk(
       return response.data;
 
         } catch (error) {
-            return rejectWithValue(
-                error.response?.data || "Network error"
-            );
+            return handleProductError(error, dispatch, rejectWithValue, "Network error");
 
         }
 
@@ -77,7 +81,7 @@ export const createProduct = createAsyncThunk(
 export const updateProduct = createAsyncThunk(
     "products/update",
 
-    async ({ id, data }, { getState, rejectWithValue }) => {
+    async ({ id, data }, { getState, dispatch, rejectWithValue }) => {
 
         try {
 
@@ -95,9 +99,7 @@ export const updateProduct = createAsyncThunk(
         return response.data;
         } catch (error) {
 
-            return rejectWithValue(
-             error.response?.data || "Network error"
-            );
+            return handleProductError(error, dispatch, rejectWithValue, "Network error");
         }
 
     }

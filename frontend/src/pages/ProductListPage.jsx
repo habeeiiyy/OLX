@@ -7,6 +7,8 @@ import { fetchProducts } from "../features/products/productSlice";
 
 import { addToCart } from "../features/cart/cartSlice";
 
+import { logout } from "../features/auth/authSlice";
+
 
 function ProductListPage() {
 
@@ -41,6 +43,14 @@ function ProductListPage() {
                     <>
                         {" | "}
                         <Link to="/login">Login</Link>
+                    </>
+                )}
+                {user && (
+                    <>
+                        {" | "}
+                        <button onClick={() => dispatch(logout())}>
+                            Logout
+                        </button>
                     </>
                 )}
             </nav>
